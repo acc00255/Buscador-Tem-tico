@@ -1,0 +1,255 @@
+/**
+ * Explorador Patrimonial y Geográfico (Web Semántica)
+ *
+ * Archivo: css/styles.css
+ * * Descripción: Hoja de estilos principal de la aplicación.
+ *
+ * Arquitectura: Implementa variables CSS nativas para mantenibilidad,
+ * Flexbox para diseño fluido y sobrescritura de estilos base de Leaflet.js.
+ */
+
+
+/* ==========================================================================
+   1. VARIABLES GLOBALES (Buenas prácticas: Facilita el mantenimiento)
+   ========================================================================== */
+:root {
+    --primary-color: #2c3e50;   /* Azul oscuro: usado en cabecera y textos principales */
+    --secondary-color: #2980b9; /* Azul claro: usado en botones e interactividad */
+    --bg-color: #ecf0f1;        /* Fondo general de la aplicación */
+    --text-color: #333;         /* Color base para mejorar el contraste y legibilidad */
+}
+
+
+/* ==========================================================================
+   2. CONFIGURACIÓN BASE Y ESTRUCTURA GENERAL
+   ========================================================================== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100%;
+
+    /* Flexbox en el body permite que el mapa ocupe dinámicamente el espacio restante */
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ==========================================================================
+   3. CABECERA (HEADER)
+   ========================================================================== */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1000;
+    /* Asegura que la sombra se proyecte sobre los controles */
+}
+
+header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.8rem;
+}
+
+header p {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+
+/* ==========================================================================
+   4. PANEL DE CONTROLES Y FEEDBACK (Filtros y Resultados)
+   ========================================================================== */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    /* Permite que los controles se adapten en pantallas móviles */
+
+    gap: 15px;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+select, button {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--secondary-color);
+    /* Feedback visual de accesibilidad */
+}
+
+button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    /* Suaviza la interacción del hover */
+}
+
+button:hover {
+    background-color: #3498db;
+}
+
+/* Barra de resultados: Oculta por defecto, se inyecta vía JS */
+.resultados-info {
+    text-align: center;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    background-color: #d1ecf1;
+    border-bottom: 2px solid #bee5eb;
+    display: none;
+}
+
+
+/* ==========================================================================
+   5. CONTENEDOR DEL MAPA (LEAFLET.JS INTEGRATION)
+   ========================================================================== */
+.map-container {
+    flex-grow: 1;
+    /* Ocupa todo el alto restante de la pantalla */
+
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    min-height: 60vh;
+    /* Altura de seguridad para evitar colapso de Leaflet */
+
+    display: flex;
+}
+
+#map {
+    width: 100%;
+    min-height: 500px;
+    /* Previene el error de "mapa gris/colapsado" de Leaflet */
+
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 2px solid var(--primary-color);
+
+    z-index: 1;
+    /* Evita superposiciones indeseadas con el header/dropdowns */
+}
+
+
+/* ==========================================================================
+   6. COMPONENTES DINÁMICOS: FICHA INFORMATIVA (POPUP) Y MARCADORES
+   ========================================================================== */
+
+/* Sobrescribiendo estilos base de Leaflet para diseño personalizado */
+.custom-popup .leaflet-popup-content-wrapper {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.custom-popup .leaflet-popup-content {
+    margin: 0;
+    width: 260px !important;
+}
+
+.custom-popup .leaflet-popup-tip-container {
+    display: none;
+    /* Look más limpio y moderno sin la flecha inferior */
+}
+
+/* Estructura interna de la tarjeta generada dinámicamente */
+.card-popup {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img {
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+
+    background-color: #ddd;
+    /* Fallback si la imagen falla o no existe */
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.card-body h4 {
+    margin: 0 0 10px 0;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.card-body p {
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    max-height: 100px;
+
+    overflow-y: auto;
+    /* Evita que descripciones largas rompan el popup */
+}
+
+.btn-web {
+    display: block;
+    text-align: center;
+    background-color: var(--secondary-color);
+    color: white !important;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-web:hover {
+    background-color: #1f618d;
+}
+
+.no-web {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #999;
+    font-style: italic;
+    padding: 8px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+/* Iconos Emoji Dinámicos */
+.custom-emoji-icon {
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    text-align: center;
+    line-height: 32px;
+
+    filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.4));
+    /* Contraste sobre el mapa base */
+
+    transition: transform 0.2s ease-out;
+    /* Animación fluida al interactuar */
+}
+
+.custom-emoji-icon:hover {
+    transform: scale(1.2);
+    /* Feedback visual al pasar el ratón */
+}
