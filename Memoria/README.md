@@ -150,34 +150,15 @@ Abre el navegador en: **[http://localhost:8080](http://localhost:8080)**
 
 ## ☁️ Despliegue en producción
 
-Al ser una aplicación estática (solo HTML, CSS y JS), puede desplegarse **gratuitamente** en varios servicios:
-
-### GitHub Pages *(recomendado)*
-
-1. Sube el proyecto a un repositorio de GitHub
-2. Ve a **Settings → Pages**
-3. En *Source*, selecciona la rama `main` y la carpeta `/BuscadorTematico` (o mueve los archivos a la raíz)
-4. Guarda y espera unos segundos — tu app estará disponible en:
-   ```
-   https://TU-USUARIO.github.io/NOMBRE-REPO/
-   ```
+Al ser una aplicación estática (solo HTML, CSS y JS), he decido desplegarla en el siguiente servicio:
 
 ### Netlify
 
-1. Entra en [netlify.com](https://netlify.com) y crea una cuenta gratuita
-2. Arrastra la carpeta `BuscadorTematico` directamente al dashboard de Netlify
-3. ¡Listo! Netlify genera una URL pública automáticamente
+1. He entrado en [netlify.com](https://netlify.com) y creado una cuenta gratuita
+2. He arrastrado la carpeta `BuscadorTematico` directamente al dashboard de Netlify
+3. Netlify ha generado una URL pública automáticamente
 
-### Vercel
-
-```bash
-# Instalar CLI de Vercel
-npm install -g vercel
-
-# Desplegar desde la carpeta del proyecto
-cd WSS_Explorador/BuscadorTematico
-vercel
-```
+> https://buscadortematico.netlify.app/
 
 ---
 
