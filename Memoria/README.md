@@ -6,7 +6,7 @@
 
 ## 📋 Tabla de Contenidos
 
-- [Demo en vivo](#-demo-en-vivo)
+- [Enlace al repositorio del proyecto en Github](#-demo-en-vivo)
 - [Descripción del proyecto](#-descripción-del-proyecto)
 - [Tecnologías utilizadas](#️-tecnologías-utilizadas)
 - [Estructura del proyecto](#-estructura-del-proyecto)
@@ -20,10 +20,10 @@
 
 ---
 
-## 🚀 Demo en vivo
+## 🚀 Enlace al repositorio del proyecto en Github
 
-> 🔗 **[Ver aplicación desplegada](https://TU-USUARIO.github.io/WSS_Explorador)**  
-> *(Sube el proyecto a GitHub Pages siguiendo las instrucciones de [Despliegue](#-despliegue-en-producción))*
+> 🔗 En enlace asoiciado al repositorio en GitHub es el siguiente:
+> https://github.com/acc00255/Buscador-Tem-tico.git
 
 ---
 
